@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Palace of Languages – School of English & Languages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --purple: #6A0DAD;
+  --purple-light: #8B2FC9;
+  --purple-dark: #4A0880;
+  --blue: #1E3A8A;
+  --blue-light: #3B82F6;
+  --gold: #F4C842;
+  --white: #FFFFFF;
+  --off-white: #F8F4FF;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-hover: rgba(255,255,255,0.1);
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.65);
+  --text-muted: rgba(255,255,255,0.35);
+  --bg-dark: #08010F;
+  --bg-card: rgba(106,13,173,0.15);
+  --shadow-purple: 0 0 40px rgba(106,13,173,0.4);
+  --shadow-glow: 0 0 80px rgba(106,13,173,0.25);
+  --nav-height: 72px;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-arabic: 'Noto Naskh Arabic', serif;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --spring: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+[data-theme="light"] {
+  --text-primary: #1A0030;
+  --text-secondary: rgba(26,0,48,0.65);
+  --text-muted: rgba(26,0,48,0.35);
+  --bg-dark: #F0E8FF;
+  --glass: rgba(106,13,173,0.06);
+  --glass-border: rgba(106,13,173,0.15);
+  --glass-hover: rgba(106,13,173,0.1);
+  --bg-card: rgba(106,13,173,0.08);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  cursor: none;
+  transition: background 0.5s, color 0.5s;
+}
+[data-dir="rtl"] body, [data-dir="rtl"] { direction: rtl; font-family: var(--font-arabic), var(--font-body); }
+[data-dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+button { cursor: none; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+/* ===== CUSTOM CURSOR ===== */
+#cursor {
+  position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+  background: var(--purple-light); border-radius: 50%;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0; width: 36px; height: 36px;
+  border: 1.5px solid rgba(139,47,201,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s, height 0.35s, border-color 0.35s, transform 0.1s;
+}
+body.cursor-hover #cursor { width: 20px; height: 20px; background: var(--gold); }
+body.cursor-hover #cursor-ring { width: 54px; height: 54px; border-color: var(--gold); }
+
+/* ===== LOADING SCREEN ===== */
+#loader {
+  position: fixed; inset: 0; z-index: 99990;
+  background: #08010F;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.2em;
+  overflow: hidden;
+  position: relative;
+}
+.loader-logo span {
+  display: inline-block;
+  transform: translateY(100%);
+  opacity: 0;
+  animation: logoReveal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.loader-logo span:nth-child(1) { animation-delay: 0.1s; }
+.loader-logo span:nth-child(2) { animation-delay: 0.2s; }
+.loader-logo span:nth-child(3) { animation-delay: 0.3s; }
+.loader-logo span:nth-child(4) { animation-delay: 0.4s; }
+.loader-logo span:nth-child(5) { animation-delay: 0.5s; }
+.loader-logo span:nth-child(6) { animation-delay: 0.6s; }
+.loader-logo span:nth-child(7) { animation-delay: 0.7s; }
+@keyframes logoReveal {
+  to { transform: translateY(0); opacity: 1; }
+}
+.loader-bar {
+  width: 200px; height: 2px; background: rgba(255,255,255,0.1);
+  margin-top: 2rem; border-radius: 2px; overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--purple), var(--blue-light));
+  width: 0; animation: loadFill 1.8s ease forwards 0.8s;
+}
+@keyframes loadFill { to { width: 100%; } }
+.loader-subtitle {
+  margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.4); text-transform: uppercase;
+  animation: fadeIn 1s ease forwards 1s; opacity: 0;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
+  z-index: 1000; padding: 0 clamp(1rem, 4vw, 3rem);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(8,1,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+[data-theme="light"] nav.scrolled { background: rgba(240,232,255,0.85); }
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 600; letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #fff 0%, #C084FC 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 2rem;
+}
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+  color: var(--text-secondary); transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1px; background: var(--purple-light);
+  transform: scaleX(0); transition: var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+/* Language Dropdown */
+.lang-dropdown { position: relative; }
+.lang-btn {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.8rem; border-radius: 8px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: var(--text-primary); font-size: 0.85rem; font-weight: 500;
+  cursor: none; transition: var(--transition);
+}
+.lang-btn:hover { background: var(--glass-hover); }
+.lang-flag { font-size: 1.1rem; }
+.lang-chevron { font-size: 0.7rem; transition: transform 0.3s; }
+.lang-dropdown.open .lang-chevron { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute; top: calc(100% + 8px);
+  right: 0; min-width: 160px;
+  background: rgba(20,5,40,0.95); backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border); border-radius: 12px;
+  padding: 0.5rem; overflow: hidden;
+  transform: translateY(-8px) scale(0.95); opacity: 0;
+  pointer-events: none; transition: var(--transition);
+}
+[data-dir="rtl"] .lang-menu { right: auto; left: 0; }
+.lang-dropdown.open .lang-menu { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
+.lang-option {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0.8rem; border-radius: 8px;
+  font-size: 0.85rem; cursor: none; transition: var(--transition);
+  color: var(--text-secondary);
+}
+.lang-option:hover { background: var(--glass); color: var(--white); }
+.lang-option.active { color: var(--purple-light); }
+
+/* Theme toggle */
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; cursor: none; transition: var(--transition);
+}
+.theme-toggle:hover { background: var(--glass-hover); transform: rotate(20deg); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  width: 36px; height: 36px; align-items: center; justify-content: center;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 8px; cursor: none;
+}
+.hamburger span {
+  display: block; width: 18px; height: 1.5px;
+  background: var(--text-primary); transition: var(--transition);
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(8,1,15,0.97); backdrop-filter: blur(20px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem; transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav a { font-size: 1.5rem; font-weight: 600; color: var(--text-secondary); }
+.mobile-nav a:hover { color: var(--white); }
+.mobile-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  font-size: 1.5rem; color: var(--text-secondary); cursor: none;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-canvas {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 1.5rem;
+  max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 1rem; border-radius: 100px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-secondary); margin-bottom: 1.5rem;
+  animation: fadeSlideUp 0.8s ease both 0.5s;
+}
+.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.5} }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  animation: fadeSlideUp 1s ease both 0.7s;
+}
+.hero-title em { font-style: italic; color: #C084FC; }
+.hero-subtitle {
+  margin: 1.5rem auto;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 300; line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 600px;
+  animation: fadeSlideUp 1s ease both 0.9s;
+}
+.hero-ctas {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeSlideUp 1s ease both 1.1s;
+}
+.btn-primary {
+  padding: 0.85rem 2rem; border-radius: 12px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  color: white; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em;
+  cursor: none; transition: var(--transition);
+  box-shadow: 0 0 30px rgba(106,13,173,0.5);
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--purple-light), #A855F7);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(106,13,173,0.7); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-secondary {
+  padding: 0.85rem 2rem; border-radius: 12px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: var(--text-primary); font-weight: 500; font-size: 0.9rem;
+  cursor: none; transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { background: var(--glass-hover); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  animation: fadeIn 1s both 2s;
+}
+.scroll-line {
+  width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--purple-light));
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PARTICLE LETTERS ===== */
+.particle-canvas {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+}
+
+/* ===== SECTION SHARED ===== */
+section { padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 4rem); }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--purple-light); margin-bottom: 1rem;
+}
+.section-label::before {
+  content: ''; width: 20px; height: 1px; background: var(--purple-light);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 400; line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--text-primary);
+}
+.section-title em { font-style: italic; color: #C084FC; }
+.section-sub {
+  font-size: 1rem; color: var(--text-secondary);
+  max-width: 500px; line-height: 1.7; margin-top: 0.75rem;
+}
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== LEVELS SECTION ===== */
+.levels-section { max-width: 1400px; margin: 0 auto; }
+.levels-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem; margin-top: 3rem;
+}
+.level-card {
+  position: relative; padding: 2rem 1.5rem;
+  background: var(--bg-card); border: 1px solid var(--glass-border);
+  border-radius: 20px; text-align: center;
+  cursor: none; transition: var(--spring);
+  overflow: hidden; backdrop-filter: blur(10px);
+}
+.level-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(106,13,173,0.3), transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.level-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-purple); }
+.level-card:hover::before { opacity: 1; }
+.level-badge {
+  display: inline-block; padding: 0.3rem 0.8rem; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.level-badge.a1 { background: rgba(74,222,128,0.2); color: #4ADE80; border: 1px solid rgba(74,222,128,0.3); }
+.level-badge.a2 { background: rgba(250,204,21,0.2); color: #FBBF24; border: 1px solid rgba(250,204,21,0.3); }
+.level-badge.b1 { background: rgba(96,165,250,0.2); color: #60A5FA; border: 1px solid rgba(96,165,250,0.3); }
+.level-badge.b2 { background: rgba(192,132,252,0.2); color: #C084FC; border: 1px solid rgba(192,132,252,0.3); }
+.level-badge.c1 { background: rgba(251,146,60,0.2); color: #FB923C; border: 1px solid rgba(251,146,60,0.3); }
+.level-code {
+  font-family: var(--font-display); font-size: 3.5rem; font-weight: 300;
+  line-height: 1; color: var(--text-primary); margin-bottom: 0.5rem;
+}
+.level-name { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.75rem; }
+.level-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+.ripple-container { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; pointer-events: none; }
+.ripple {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(139,47,201,0.4); transform: scale(0); opacity: 1;
+  animation: rippleAnim 0.6s ease-out;
+}
+@keyframes rippleAnim {
+  to { transform: scale(40); opacity: 0; }
+}
+
+/* ===== LANGUAGES SECTION ===== */
+.languages-section {
+  background: linear-gradient(180deg, transparent 0%, rgba(106,13,173,0.08) 50%, transparent 100%);
+}
+.langs-wrapper { max-width: 1400px; margin: 3rem auto 0; }
+.langs-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.lang-card {
+  position: relative; padding: 2.5rem 2rem;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 24px; text-align: center;
+  cursor: none; transition: var(--spring);
+  overflow: hidden; backdrop-filter: blur(10px);
+  group: true;
+}
+.lang-card:hover { transform: translateY(-10px); border-color: rgba(139,47,201,0.5); }
+.lang-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: 24px;
+  box-shadow: inset 0 0 0 1px rgba(139,47,201,0.5);
+  opacity: 0; transition: opacity 0.4s;
+}
+.lang-card:hover::after { opacity: 1; }
+.lang-flag-big {
+  font-size: 4rem; margin-bottom: 1rem; display: block;
+  transform: scale(1); transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.lang-card:hover .lang-flag-big { transform: scale(1.2) rotate(5deg); }
+.lang-name-big {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 400;
+  color: var(--text-primary); margin-bottom: 0.3rem;
+}
+.lang-tag {
+  display: inline-block; padding: 0.25rem 0.75rem; border-radius: 100px;
+  background: rgba(106,13,173,0.2); border: 1px solid rgba(106,13,173,0.3);
+  font-size: 0.7rem; letter-spacing: 0.15em; color: var(--purple-light);
+  text-transform: uppercase; margin-bottom: 1rem;
+}
+.lang-native { font-size: 1.2rem; color: var(--text-muted); font-style: italic; }
+.lang-glow {
+  position: absolute; inset: 0; border-radius: 24px;
+  background: radial-gradient(circle at 50% 100%, rgba(106,13,173,0.4), transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.lang-card:hover .lang-glow { opacity: 1; }
+
+/* ===== SUMMER CAMP SECTION ===== */
+.summer-section { overflow: hidden; }
+.summer-section .section-header { padding: 0 0 2rem; }
+.camp-scroll-container {
+  position: relative; overflow: hidden;
+}
+.camp-track {
+  display: flex; gap: 1.5rem; padding: 1rem 0 2rem;
+  will-change: transform;
+  /* no overflow so JS handles drag/scroll */
+  cursor: grab;
+}
+.camp-track.dragging { cursor: grabbing; }
+.camp-card {
+  flex: 0 0 300px; padding: 2rem;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 24px; transition: var(--spring);
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+.camp-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(139,47,201,0.4); }
+.camp-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.camp-title {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;
+  color: var(--text-primary); margin-bottom: 0.5rem;
+}
+.camp-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+.camp-tag {
+  display: inline-block; margin-top: 1rem; padding: 0.3rem 0.8rem;
+  border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  color: white;
+}
+.camp-glow {
+  position: absolute; top: -50%; right: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(106,13,173,0.2) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.camp-card:hover .camp-glow { opacity: 1; }
+.camp-nav {
+  display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: center;
+}
+.camp-nav-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--text-primary);
+  cursor: none; transition: var(--transition);
+}
+.camp-nav-btn:hover { background: var(--purple); border-color: var(--purple); }
+
+/* ===== SPEAK UP CLUB ===== */
+.speak-section {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #1A0030 0%, #0A0118 100%);
+}
+[data-theme="light"] .speak-section { background: linear-gradient(135deg, #EDE5FF 0%, #F5F0FF 100%); }
+.spotlight {
+  position: absolute; width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,47,201,0.3) 0%, transparent 70%);
+  pointer-events: none; transition: transform 0.1s linear;
+}
+.speak-content { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; }
+.speak-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  margin-top: 3rem;
+}
+.speak-visual {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem;
+}
+.cinema-icon {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  box-shadow: 0 0 60px rgba(106,13,173,0.5);
+  animation: cinemaFloat 4s ease-in-out infinite;
+}
+@keyframes cinemaFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+.film-strip {
+  display: flex; gap: 0.5rem;
+  animation: filmRoll 8s linear infinite;
+}
+@keyframes filmRoll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.film-frame {
+  flex: 0 0 50px; height: 60px; border-radius: 6px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.speak-details { display: flex; flex-direction: column; gap: 1.5rem; }
+.speak-detail-card {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.5rem; border-radius: 16px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); transition: var(--transition);
+}
+.speak-detail-card:hover { background: var(--glass-hover); transform: translateX(8px); }
+[data-dir="rtl"] .speak-detail-card:hover { transform: translateX(-8px); }
+.speak-icon { font-size: 2rem; flex-shrink: 0; }
+.speak-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.speak-info strong { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+.speak-info span { font-size: 0.85rem; color: var(--text-secondary); }
+.price-badge {
+  margin-left: auto; padding: 0.5rem 1rem; border-radius: 12px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  font-weight: 700; font-size: 1rem; color: white;
+  white-space: nowrap;
+}
+[data-dir="rtl"] .price-badge { margin-left: 0; margin-right: auto; }
+
+/* ===== STATS SECTION ===== */
+.stats-section {
+  position: relative;
+  background: linear-gradient(135deg, rgba(106,13,173,0.15) 0%, rgba(30,58,138,0.1) 100%);
+  border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem; max-width: 1200px; margin: 0 auto;
+  text-align: center;
+}
+.stat-item { padding: 2rem; }
+.stat-number {
+  font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 300; line-height: 1;
+  background: linear-gradient(135deg, #C084FC, #60A5FA);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; letter-spacing: 0.05em; }
+.stat-divider {
+  width: 40px; height: 2px; margin: 0.75rem auto 0;
+  background: linear-gradient(90deg, var(--purple), transparent);
+}
+
+/* ===== FORM SECTION ===== */
+.form-section { max-width: 700px; margin: 0 auto; }
+.form-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem);
+  backdrop-filter: blur(20px); margin-top: 3rem;
+}
+.form-group { position: relative; margin-bottom: 1.5rem; }
+.form-input {
+  width: 100%; padding: 1.2rem 1rem 0.5rem;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+  border-radius: 12px; color: var(--text-primary);
+  font-size: 0.95rem; font-family: var(--font-body);
+  transition: var(--transition); outline: none;
+}
+[data-theme="light"] .form-input { background: rgba(106,13,173,0.05); }
+.form-input:focus { border-color: var(--purple-light); background: rgba(139,47,201,0.1); }
+.form-label {
+  position: absolute; left: 1rem; top: 1rem;
+  font-size: 0.85rem; color: var(--text-muted);
+  transition: var(--transition); pointer-events: none;
+}
+[data-dir="rtl"] .form-label { left: auto; right: 1rem; }
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label {
+  top: 0.4rem; font-size: 0.7rem; color: var(--purple-light);
+}
+.form-select {
+  width: 100%; padding: 1rem; appearance: none;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+  border-radius: 12px; color: var(--text-primary);
+  font-size: 0.95rem; font-family: var(--font-body);
+  cursor: none; transition: var(--transition); outline: none;
+}
+[data-theme="light"] .form-select { background: rgba(106,13,173,0.05); }
+.form-select:focus { border-color: var(--purple-light); }
+.form-select option { background: #1A0030; color: white; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.btn-submit {
+  width: 100%; padding: 1.1rem;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  color: white; font-size: 1rem; font-weight: 600; letter-spacing: 0.05em;
+  border-radius: 12px; cursor: none; transition: var(--transition);
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 30px rgba(106,13,173,0.4);
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(106,13,173,0.6); }
+.btn-submit .loading-spinner {
+  display: none; width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3); border-top-color: white;
+  border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn-submit.loading .btn-text { display: none; }
+.btn-submit.loading .loading-spinner { display: block; }
+.form-success {
+  display: none; text-align: center; padding: 2rem;
+  color: #4ADE80; font-size: 1.1rem; font-weight: 500;
+}
+.form-success.show { display: block; }
+
+/* ===== MAP SECTION ===== */
+.map-section { text-align: center; }
+.map-container {
+  position: relative; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--glass-border); margin-top: 3rem;
+  height: 400px; background: linear-gradient(135deg, #1A0030, #0A0118);
+  display: flex; align-items: center; justify-content: center;
+}
+.map-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.map-pin {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  animation: pinPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(106,13,173,0.5);
+}
+@keyframes pinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(106,13,173,0.5); }
+  70% { box-shadow: 0 0 0 20px rgba(106,13,173,0); }
+  100% { box-shadow: 0 0 0 0 rgba(106,13,173,0); }
+}
+.map-address {
+  font-size: 1rem; color: var(--text-secondary);
+  background: var(--glass); padding: 0.75rem 1.5rem; border-radius: 12px;
+  border: 1px solid var(--glass-border);
+}
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  text-align: center; padding: clamp(5rem, 10vw, 10rem) clamp(1.5rem, 5vw, 4rem);
+  position: relative; overflow: hidden;
+}
+.final-cta-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(106,13,173,0.3) 0%, transparent 70%);
+  animation: ctaBreathe 4s ease-in-out infinite;
+}
+@keyframes ctaBreathe {
+  0%,100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.final-cta-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.final-cta .section-title { font-size: clamp(2.5rem, 6vw, 5rem); }
+.btn-cta-big {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  margin-top: 2.5rem; padding: 1.2rem 3rem; border-radius: 16px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  color: white; font-size: 1.1rem; font-weight: 600;
+  cursor: none; transition: var(--transition);
+  animation: glowPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(106,13,173,0.5);
+}
+.btn-cta-big:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 80px rgba(106,13,173,0.8); }
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 40px rgba(106,13,173,0.5); }
+  50% { box-shadow: 0 0 70px rgba(139,47,201,0.7); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 3rem clamp(1.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--glass-border);
+}
+.footer-content {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: var(--font-display); font-size: 1.2rem;
+  background: linear-gradient(135deg, #fff 0%, #C084FC 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+.social-links { display: flex; gap: 0.75rem; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; cursor: none; transition: var(--transition);
+  text-decoration: none; color: var(--text-secondary);
+}
+.social-link:hover { background: var(--purple); border-color: var(--purple); color: white; transform: translateY(-3px); }
+
+/* ===== WHATSAPP BUTTON ===== */
+.whatsapp-btn {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; cursor: none; transition: var(--spring);
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  animation: waBounce 3s ease-in-out infinite;
+}
+[data-dir="rtl"] .whatsapp-btn { right: auto; left: 2rem; }
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 4px 30px rgba(37,211,102,0.6); }
+@keyframes waBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.wa-tooltip {
+  position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+  background: #25D366; color: white; font-size: 0.8rem; font-weight: 600;
+  padding: 0.4rem 0.75rem; border-radius: 8px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+[data-dir="rtl"] .wa-tooltip { right: auto; left: calc(100% + 12px); }
+.whatsapp-btn:hover .wa-tooltip { opacity: 1; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .speak-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-content { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .langs-grid { grid-template-columns: 1fr 1fr; }
+  .levels-grid { grid-template-columns: 1fr 1fr; }
+  .camp-card { flex: 0 0 260px; }
+}
+@media (max-width: 400px) {
+  .langs-grid { grid-template-columns: 1fr; }
+  .levels-grid { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-secondary { text-align: center; }
+}
+
+/* RTL overrides */
+[data-dir="rtl"] .section-label::before { display: none; }
+[data-dir="rtl"] .section-label::after {
+  content: ''; width: 20px; height: 1px; background: var(--purple-light);
+}
+[data-dir="rtl"] .stat-divider { background: linear-gradient(270deg, var(--purple), transparent); }
+[data-dir="rtl"] .loader-logo { letter-spacing: 0.05em; }
+[data-dir="rtl"] .nav-logo { letter-spacing: 0.02em; }
+
+/* Smooth content transition for language switch */
+.lang-fade { animation: langFade 0.5s ease both; }
+@keyframes langFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    <span>P</span><span>A</span><span>L</span><span>A</span><span>C</span><span>E</span><span>✦</span>
+  </div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-subtitle">School of English & Languages</div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-logo">Palace of Languages</div>
+  <div class="nav-links">
+    <a href="#levels" data-i18n="nav.levels">Levels</a>
+    <a href="#languages" data-i18n="nav.languages">Languages</a>
+    <a href="#summer" data-i18n="nav.summer">Summer Camp</a>
+    <a href="#speak" data-i18n="nav.speak">Speak Up Club</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-dropdown" id="langDropdown">
+      <button class="lang-btn" onclick="toggleLangMenu()">
+        <span class="lang-flag" id="currentFlag">🇬🇧</span>
+        <span id="currentLangName">EN</span>
+        <span class="lang-chevron">▼</span>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <div class="lang-option active" onclick="setLang('en')">🇬🇧 English</div>
+        <div class="lang-option" onclick="setLang('ar')">🇩🇿 العربية</div>
+        <div class="lang-option" onclick="setLang('fr')">🇫🇷 Français</div>
+        <div class="lang-option" onclick="setLang('es')">🇪🇸 Español</div>
+        <div class="lang-option" onclick="setLang('de')">🇩🇪 Deutsch</div>
+      </div>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <span class="mobile-close" onclick="toggleMobileNav()">✕</span>
+  <a href="#levels" onclick="toggleMobileNav()" data-i18n="nav.levels">Levels</a>
+  <a href="#languages" onclick="toggleMobileNav()" data-i18n="nav.languages">Languages</a>
+  <a href="#summer" onclick="toggleMobileNav()" data-i18n="nav.summer">Summer Camp</a>
+  <a href="#speak" onclick="toggleMobileNav()" data-i18n="nav.speak">Speak Up Club</a>
+  <a href="#contact" onclick="toggleMobileNav()" data-i18n="nav.contact">Contact</a>
+  <a href="#contact" onclick="toggleMobileNav()" class="btn-primary" data-i18n="hero.cta1">Register Now</a>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span data-i18n="hero.badge">Now Enrolling · Summer 2025</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-i18n="hero.title1">Your Summer</span><br>
+      <em data-i18n="hero.title2">Starts Here</em>
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">
+      Learn English, French, Spanish & German in a fun and immersive way. Enter a world where every lesson is an adventure.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary"><span data-i18n="hero.cta1">Register Now</span></a>
+      <a href="#summer" class="btn-secondary" data-i18n="hero.cta2">Explore Programs</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-i18n="hero.scroll">Scroll</span>
+  </div>
+</section>
+
+<!-- LEVELS SECTION -->
+<section id="levels" style="max-width:1400px;margin:0 auto;">
+  <div class="section-header reveal">
+    <div class="section-label" data-i18n="levels.label">Your Level</div>
+    <h2 class="section-title" data-i18n="levels.title">Choose Your <em>Level</em></h2>
+    <p class="section-sub" data-i18n="levels.sub">From complete beginner to near-native fluency, we have the perfect program for you.</p>
+  </div>
+  <div class="levels-grid">
+    <div class="level-card reveal" style="transition-delay:0.1s" onclick="addRipple(event, this)">
+      <div class="ripple-container"></div>
+      <div class="level-badge a1" data-i18n="levels.a1.badge">Beginner</div>
+      <div class="level-code">A1</div>
+      <div class="level-name" data-i18n="levels.a1.name">Discovery</div>
+      <div class="level-desc" data-i18n="levels.a1.desc">Start your language journey from scratch with fun, easy lessons.</div>
+    </div>
+    <div class="level-card reveal" style="transition-delay:0.2s" onclick="addRipple(event, this)">
+      <div class="ripple-container"></div>
+      <div class="level-badge a2" data-i18n="levels.a2.badge">Elementary</div>
+      <div class="level-code">A2</div>
+      <div class="level-name" data-i18n="levels.a2.name">Explorer</div>
+      <div class="level-desc" data-i18n="levels.a2.desc">Build confidence through everyday conversations and essential vocabulary.</div>
+    </div>
+    <div class="level-card reveal" style="transition-delay:0.3s" onclick="addRipple(event, this)">
+      <div class="ripple-container"></div>
+      <div class="level-badge b1" data-i18n="levels.b1.badge">Intermediate</div>
+      <div class="level-code">B1</div>
+      <div class="level-name" data-i18n="levels.b1.name">Adventurer</div>
+      <div class="level-desc" data-i18n="levels.b1.desc">Navigate complex topics and express ideas with clarity and style.</div>
+    </div>
+    <div class="level-card reveal" style="transition-delay:0.4s" onclick="addRipple(event, this)">
+      <div class="ripple-container"></div>
+      <div class="level-badge b2" data-i18n="levels.b2.badge">Upper-Int</div>
+      <div class="level-code">B2</div>
+      <div class="level-name" data-i18n="levels.b2.name">Pioneer</div>
+      <div class="level-desc" data-i18n="levels.b2.desc">Engage with native speakers on abstract and professional topics.</div>
+    </div>
+    <div class="level-card reveal" style="transition-delay:0.5s" onclick="addRipple(event, this)">
+      <div class="ripple-container"></div>
+      <div class="level-badge c1" data-i18n="levels.c1.badge">Advanced</div>
+      <div class="level-code">C1</div>
+      <div class="level-name" data-i18n="levels.c1.name">Master</div>
+      <div class="level-desc" data-i18n="levels.c1.desc">Achieve near-native fluency with nuanced expression and cultural depth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES SECTION -->
+<section id="languages" class="languages-section">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="langs.label">Our Languages</div>
+      <h2 class="section-title" data-i18n="langs.title">Explore <em>Languages</em></h2>
+      <p class="section-sub" data-i18n="langs.sub">Immerse yourself in a world of diverse cultures and vibrant languages.</p>
+    </div>
+    <div class="langs-grid langs-wrapper">
+      <div class="lang-card reveal" style="transition-delay:0.1s">
+        <div class="lang-glow"></div>
+        <span class="lang-flag-big">🇬🇧</span>
+        <div class="lang-name-big" data-i18n="langs.en.name">English</div>
+        <span class="lang-tag">CEFR A1 → C1</span>
+        <div class="lang-native">The Global Language</div>
+      </div>
+      <div class="lang-card reveal" style="transition-delay:0.2s">
+        <div class="lang-glow"></div>
+        <span class="lang-flag-big">🇫🇷</span>
+        <div class="lang-name-big" data-i18n="langs.fr.name">Français</div>
+        <span class="lang-tag">CEFR A1 → B2</span>
+        <div class="lang-native">La Langue de l'Amour</div>
+      </div>
+      <div class="lang-card reveal" style="transition-delay:0.3s">
+        <div class="lang-glow"></div>
+        <span class="lang-flag-big">🇪🇸</span>
+        <div class="lang-name-big" data-i18n="langs.es.name">Español</div>
+        <span class="lang-tag">CEFR A1 → B2</span>
+        <div class="lang-native">La Lengua Viva</div>
+      </div>
+      <div class="lang-card reveal" style="transition-delay:0.4s">
+        <div class="lang-glow"></div>
+        <span class="lang-flag-big">🇩🇪</span>
+        <div class="lang-name-big" data-i18n="langs.de.name">Deutsch</div>
+        <span class="lang-tag">CEFR A1 → B1</span>
+        <div class="lang-native">Die Sprache der Ideen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMER CAMP SECTION -->
+<section id="summer" class="summer-section">
+  <div class="section-header reveal">
+    <div class="section-label" data-i18n="summer.label">Summer Programs</div>
+    <h2 class="section-title" data-i18n="summer.title">Summer <em>Camp</em> 2025</h2>
+    <p class="section-sub" data-i18n="summer.sub">An unforgettable summer of learning, creativity, and adventure.</p>
+  </div>
+  <div class="camp-scroll-container reveal" style="transition-delay:0.3s">
+    <div class="camp-track" id="campTrack">
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🎬</span>
+        <div class="camp-title" data-i18n="camp.1.title">Stories & Cinema</div>
+        <div class="camp-desc" data-i18n="camp.1.desc">Discover language through the magic of film, storytelling, and creative writing workshops.</div>
+        <span class="camp-tag" data-i18n="camp.tag.ages">Ages 10–16</span>
+      </div>
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🌍</span>
+        <div class="camp-title" data-i18n="camp.2.title">World Explorers</div>
+        <div class="camp-desc" data-i18n="camp.2.desc">Travel the world through language, culture, geography, and international pen-pal exchanges.</div>
+        <span class="camp-tag" data-i18n="camp.tag.ages">Ages 8–14</span>
+      </div>
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🎨</span>
+        <div class="camp-title" data-i18n="camp.3.title">Creative Art</div>
+        <div class="camp-desc" data-i18n="camp.3.desc">Express yourself through art, design, and creativity while practicing your target language.</div>
+        <span class="camp-tag" data-i18n="camp.tag.ages">Ages 7–12</span>
+      </div>
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🤖</span>
+        <div class="camp-title" data-i18n="camp.4.title">AI Tech Lab</div>
+        <div class="camp-desc" data-i18n="camp.4.desc">Learn about AI and technology in English through hands-on coding projects and experiments.</div>
+        <span class="camp-tag" data-i18n="camp.tag.teen">Teen Track</span>
+      </div>
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🕵️</span>
+        <div class="camp-title" data-i18n="camp.5.title">British Spy</div>
+        <div class="camp-desc" data-i18n="camp.5.desc">Solve mystery missions and escape rooms entirely in English — thrilling, fun, unforgettable.</div>
+        <span class="camp-tag" data-i18n="camp.tag.ages">Ages 10–15</span>
+      </div>
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🍜</span>
+        <div class="camp-title" data-i18n="camp.6.title">MasterChef</div>
+        <div class="camp-desc" data-i18n="camp.6.desc">Cook dishes from English-speaking countries while learning food vocabulary and culture.</div>
+        <span class="camp-tag" data-i18n="camp.tag.family">Family Fun</span>
+      </div>
+      <div class="camp-card">
+        <div class="camp-glow"></div>
+        <span class="camp-emoji">🏝️</span>
+        <div class="camp-title" data-i18n="camp.7.title">Adventure Island</div>
+        <div class="camp-desc" data-i18n="camp.7.desc">Outdoor activities, sports, and team games where English is the language of adventure.</div>
+        <span class="camp-tag" data-i18n="camp.tag.ages">Ages 8–16</span>
+      </div>
+    </div>
+    <div class="camp-nav">
+      <button class="camp-nav-btn" onclick="scrollCamp(-1)">←</button>
+      <button class="camp-nav-btn" onclick="scrollCamp(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAK UP CLUB -->
+<section id="speak" class="speak-section">
+  <div class="spotlight" id="spotlight"></div>
+  <div class="speak-content">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="speak.label">Every Wednesday</div>
+      <h2 class="section-title" data-i18n="speak.title">Speak Up <em>Club</em> 🍿</h2>
+      <p class="section-sub" data-i18n="speak.sub">Join our vibrant conversation club and unlock your voice in a fun, pressure-free cinema atmosphere.</p>
+    </div>
+    <div class="speak-grid">
+      <div class="speak-visual reveal">
+        <div class="cinema-icon">🎭</div>
+        <div class="film-strip" id="filmStrip">
+          <div class="film-frame">🗣️</div>
+          <div class="film-frame">💬</div>
+          <div class="film-frame">🎤</div>
+          <div class="film-frame">🌍</div>
+          <div class="film-frame">✨</div>
+          <div class="film-frame">🗣️</div>
+          <div class="film-frame">💬</div>
+          <div class="film-frame">🎤</div>
+          <div class="film-frame">🌍</div>
+          <div class="film-frame">✨</div>
+        </div>
+      </div>
+      <div class="speak-details reveal" style="transition-delay:0.2s">
+        <div class="speak-detail-card">
+          <div class="speak-icon">📅</div>
+          <div class="speak-info">
+            <strong data-i18n="speak.day">Every Wednesday</strong>
+            <span data-i18n="speak.day.sub">Weekly sessions, all levels welcome</span>
+          </div>
+        </div>
+        <div class="speak-detail-card">
+          <div class="speak-icon">🕑</div>
+          <div class="speak-info">
+            <strong>14:00 → 16:00</strong>
+            <span data-i18n="speak.time.sub">2 hours of immersive conversation</span>
+          </div>
+        </div>
+        <div class="speak-detail-card">
+          <div class="speak-icon">🎟️</div>
+          <div class="speak-info">
+            <strong data-i18n="speak.price.label">Entry Fee</strong>
+            <span data-i18n="speak.price.sub">Affordable for everyone</span>
+          </div>
+          <div class="price-badge">500 DA</div>
+        </div>
+        <a href="#contact" class="btn-primary" style="text-align:center;display:block;padding:1rem 2rem;">
+          <span data-i18n="speak.cta">Reserve Your Seat</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="1200">0</div>
+      <div class="stat-label" data-i18n="stats.students">Happy Students</div>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.15s">
+      <div class="stat-number" data-target="98" data-suffix="%">0</div>
+      <div class="stat-label" data-i18n="stats.success">Success Rate</div>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-number" data-target="15000">0</div>
+      <div class="stat-label" data-i18n="stats.hours">Hours of Learning</div>
+      <div class="stat-divider"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.45s">
+      <div class="stat-number" data-target="4">0</div>
+      <div class="stat-label" data-i18n="stats.languages">Languages Taught</div>
+      <div class="stat-divider"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="form-section">
+  <div class="section-header reveal" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;" data-i18n="form.label">Get Started</div>
+    <h2 class="section-title" data-i18n="form.title">Register <em>Today</em></h2>
+    <p class="section-sub" style="margin:0 auto;" data-i18n="form.sub">Take the first step toward fluency. Our team will contact you within 24 hours.</p>
+  </div>
+  <div class="form-card reveal" style="transition-delay:0.2s">
+    <div class="form-success" id="formSuccess">
+      ✅ <span data-i18n="form.success">Registration received! We'll contact you soon.</span>
+    </div>
+    <form id="contactForm" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" class="form-input" id="fname" name="firstName" placeholder=" " required/>
+          <label class="form-label" for="fname" data-i18n="form.fname">First Name</label>
+        </div>
+        <div class="form-group">
+          <input type="text" class="form-input" id="lname" name="lastName" placeholder=" " required/>
+          <label class="form-label" for="lname" data-i18n="form.lname">Last Name</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <input type="tel" class="form-input" id="phone" name="phone" placeholder=" " required/>
+        <label class="form-label" for="phone" data-i18n="form.phone">Phone Number</label>
+      </div>
+      <div class="form-group">
+        <input type="email" class="form-input" id="email" name="email" placeholder=" "/>
+        <label class="form-label" for="email" data-i18n="form.email">Email (Optional)</label>
+      </div>
+      <div class="form-group">
+        <select class="form-select" name="language" required>
+          <option value="" data-i18n="form.lang.placeholder">Choose a Language</option>
+          <option value="English">🇬🇧 English</option>
+          <option value="French">🇫🇷 Français</option>
+          <option value="Spanish">🇪🇸 Español</option>
+          <option value="German">🇩🇪 Deutsch</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <select class="form-select" name="level" required>
+          <option value="" data-i18n="form.level.placeholder">Choose Your Level</option>
+          <option value="A1">A1 – Beginner</option>
+          <option value="A2">A2 – Elementary</option>
+          <option value="B1">B1 – Intermediate</option>
+          <option value="B2">B2 – Upper Intermediate</option>
+          <option value="C1">C1 – Advanced</option>
+          <option value="Unknown" data-i18n="form.level.unknown">I don't know my level</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span class="btn-text" data-i18n="form.submit">Send Registration</span>
+        <div class="loading-spinner"></div>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" style="max-width:900px;margin:0 auto;">
+  <div class="section-header reveal" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;" data-i18n="map.label">Find Us</div>
+    <h2 class="section-title" data-i18n="map.title">Our <em>Location</em></h2>
+  </div>
+  <div class="map-container reveal" style="transition-delay:0.2s">
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <div class="map-address" data-i18n="map.address">Palace of Languages, Chlef, Algeria</div>
+      <a href="https://maps.google.com" target="_blank" class="btn-secondary" style="margin-top:0.5rem;" data-i18n="map.cta">Open in Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-bg"></div>
+  <div class="final-cta-content reveal">
+    <div class="section-label" style="justify-content:center;" data-i18n="cta.label">Don't Wait</div>
+    <h2 class="section-title" data-i18n="cta.title">Start Your <em>Journey</em> Today</h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center;margin-top:1rem;" data-i18n="cta.sub">Join hundreds of students who discovered the magic of languages at Palace.</p>
+    <a href="#contact" class="btn-cta-big">
+      <span>✨</span>
+      <span data-i18n="cta.btn">Begin Your Adventure</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">Palace of Languages</div>
+    <div class="footer-copy" data-i18n="footer.copy">© 2025 Palace of Languages. All rights reserved.</div>
+    <div class="social-links">
+      <a class="social-link" href="#" title="Instagram">📸</a>
+      <a class="social-link" href="#" title="Facebook">📘</a>
+      <a class="social-link" href="#" title="TikTok">🎵</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp-btn" href="https://wa.me/213000000000" target="_blank" rel="noopener">
+  <div class="wa-tooltip" data-i18n="wa.tooltip">Chat with us!</div>
+  <span>💬</span>
+</a>
+
+<script>
+// ===== TRANSLATIONS =====
+const i18n = {
+  en: {
+    dir: 'ltr', flag: '🇬🇧', name: 'EN',
+    'nav.levels':'Levels','nav.languages':'Languages','nav.summer':'Summer Camp','nav.speak':'Speak Up Club','nav.contact':'Contact',
+    'hero.badge':'Now Enrolling · Summer 2025','hero.title1':'Your Summer','hero.title2':'Starts Here',
+    'hero.subtitle':'Learn English, French, Spanish & German in a fun and immersive way. Enter a world where every lesson is an adventure.',
+    'hero.cta1':'Register Now','hero.cta2':'Explore Programs','hero.scroll':'Scroll',
+    'levels.label':'Your Level','levels.title':'Choose Your','levels.sub':'From complete beginner to near-native fluency, we have the perfect program for you.',
+    'levels.a1.badge':'Beginner','levels.a1.name':'Discovery','levels.a1.desc':'Start your language journey from scratch with fun, easy lessons.',
+    'levels.a2.badge':'Elementary','levels.a2.name':'Explorer','levels.a2.desc':'Build confidence through everyday conversations and essential vocabulary.',
+    'levels.b1.badge':'Intermediate','levels.b1.name':'Adventurer','levels.b1.desc':'Navigate complex topics and express ideas with clarity and style.',
+    'levels.b2.badge':'Upper-Int','levels.b2.name':'Pioneer','levels.b2.desc':'Engage with native speakers on abstract and professional topics.',
+    'levels.c1.badge':'Advanced','levels.c1.name':'Master','levels.c1.desc':'Achieve near-native fluency with nuanced expression and cultural depth.',
+    'langs.label':'Our Languages','langs.title':'Explore','langs.sub':'Immerse yourself in a world of diverse cultures and vibrant languages.',
+    'langs.en.name':'English','langs.fr.name':'Français','langs.es.name':'Español','langs.de.name':'Deutsch',
+    'summer.label':'Summer Programs','summer.title':'Summer','summer.sub':'An unforgettable summer of learning, creativity, and adventure.',
+    'camp.1.title':'Stories & Cinema','camp.1.desc':'Discover language through the magic of film, storytelling, and creative writing workshops.',
+    'camp.2.title':'World Explorers','camp.2.desc':'Travel the world through language, culture, geography, and international pen-pal exchanges.',
+    'camp.3.title':'Creative Art','camp.3.desc':'Express yourself through art, design, and creativity while practicing your target language.',
+    'camp.4.title':'AI Tech Lab','camp.4.desc':'Learn about AI and technology in English through hands-on coding projects and experiments.',
+    'camp.5.title':'British Spy','camp.5.desc':'Solve mystery missions and escape rooms entirely in English — thrilling, fun, unforgettable.',
+    'camp.6.title':'MasterChef','camp.6.desc':'Cook dishes from English-speaking countries while learning food vocabulary and culture.',
+    'camp.7.title':'Adventure Island','camp.7.desc':'Outdoor activities, sports, and team games where English is the language of adventure.',
+    'camp.tag.ages':'Ages 8–16','camp.tag.teen':'Teen Track','camp.tag.family':'Family Fun',
+    'speak.label':'Every Wednesday','speak.title':'Speak Up','speak.sub':'Join our vibrant conversation club and unlock your voice in a fun, pressure-free cinema atmosphere.',
+    'speak.day':'Every Wednesday','speak.day.sub':'Weekly sessions, all levels welcome','speak.time.sub':'2 hours of immersive conversation',
+    'speak.price.label':'Entry Fee','speak.price.sub':'Affordable for everyone','speak.cta':'Reserve Your Seat',
+    'stats.students':'Happy Students','stats.success':'Success Rate','stats.hours':'Hours of Learning','stats.languages':'Languages Taught',
+    'form.label':'Get Started','form.title':'Register','form.sub':'Take the first step toward fluency. Our team will contact you within 24 hours.',
+    'form.fname':'First Name','form.lname':'Last Name','form.phone':'Phone Number','form.email':'Email (Optional)',
+    'form.lang.placeholder':'Choose a Language','form.level.placeholder':'Choose Your Level','form.level.unknown':"I don't know my level",
+    'form.submit':'Send Registration','form.success':'Registration received! We\'ll contact you soon.',
+    'map.label':'Find Us','map.title':'Our','map.address':'Palace of Languages, Chlef, Algeria','map.cta':'Open in Maps',
+    'cta.label':'Don\'t Wait','cta.title':'Start Your','cta.sub':'Join hundreds of students who discovered the magic of languages at Palace.','cta.btn':'Begin Your Adventure',
+    'footer.copy':'© 2025 Palace of Languages. All rights reserved.','wa.tooltip':'Chat with us!'
+  },
+  ar: {
+    dir: 'rtl', flag: '🇩🇿', name: 'AR',
+    'nav.levels':'المستويات','nav.languages':'اللغات','nav.summer':'المخيم الصيفي','nav.speak':'نادي التحدث','nav.contact':'التسجيل',
+    'hero.badge':'التسجيل مفتوح · صيف 2025','hero.title1':'صيفك يبدأ','hero.title2':'من هنا',
+    'hero.subtitle':'تعلّم الإنجليزية والفرنسية والإسبانية والألمانية بطريقة ممتعة وانغماسية. ادخل عالماً تكون فيه كل درس مغامرة.',
+    'hero.cta1':'سجّل الآن','hero.cta2':'اكتشف البرامج','hero.scroll':'انتقل',
+    'levels.label':'مستواك','levels.title':'اختر مستواك','levels.sub':'من مبتدئ تام إلى إتقان شبه أصلي، لدينا البرنامج المثالي لك.',
+    'levels.a1.badge':'مبتدئ','levels.a1.name':'الاكتشاف','levels.a1.desc':'ابدأ رحلتك اللغوية من الصفر مع دروس ممتعة وسهلة.',
+    'levels.a2.badge':'أساسي','levels.a2.name':'المستكشف','levels.a2.desc':'ابنِ ثقتك من خلال المحادثات اليومية والمفردات الأساسية.',
+    'levels.b1.badge':'متوسط','levels.b1.name':'المغامر','levels.b1.desc':'تنقّل في المواضيع المعقدة وعبّر عن أفكارك بوضوح.',
+    'levels.b2.badge':'متقدم','levels.b2.name':'الرائد','levels.b2.desc':'تفاعل مع الناطقين الأصليين في المواضيع المهنية.',
+    'levels.c1.badge':'متقدم جداً','levels.c1.name':'الخبير','levels.c1.desc':'حقّق إتقاناً شبه أصلي مع تعبير دقيق وعمق ثقافي.',
+    'langs.label':'لغاتنا','langs.title':'استكشف','langs.sub':'انغمس في عالم من الثقافات المتنوعة واللغات الحية.',
+    'langs.en.name':'الإنجليزية','langs.fr.name':'الفرنسية','langs.es.name':'الإسبانية','langs.de.name':'الألمانية',
+    'summer.label':'برامج الصيف','summer.title':'مخيم صيفي','summer.sub':'صيف لا يُنسى من التعلم والإبداع والمغامرة.',
+    'camp.1.title':'قصص وسينما','camp.1.desc':'اكتشف اللغة من خلال سحر الأفلام والقصص وورش الكتابة الإبداعية.',
+    'camp.2.title':'مستكشفو العالم','camp.2.desc':'سافر حول العالم عبر اللغة والثقافة والجغرافيا.',
+    'camp.3.title':'فن إبداعي','camp.3.desc':'عبّر عن نفسك من خلال الفن والتصميم أثناء ممارسة لغتك الهدف.',
+    'camp.4.title':'مختبر الذكاء الاصطناعي','camp.4.desc':'تعلّم عن الذكاء الاصطناعي بالإنجليزية من خلال مشاريع برمجية عملية.',
+    'camp.5.title':'الجاسوس البريطاني','camp.5.desc':'حلّ مهام غامضة وغرف الهروب باللغة الإنجليزية فقط.',
+    'camp.6.title':'ماستر شيف','camp.6.desc':'اطبخ أطباقاً من الدول الناطقة بالإنجليزية مع تعلّم المفردات.',
+    'camp.7.title':'جزيرة المغامرة','camp.7.desc':'أنشطة خارجية ورياضة وألعاب جماعية بالإنجليزية.',
+    'camp.tag.ages':'الأعمار 8–16','camp.tag.teen':'المراهقون','camp.tag.family':'عائلي',
+    'speak.label':'كل أربعاء','speak.title':'نادي التحدث','speak.sub':'انضم إلى نادي المحادثة النابض وأطلق صوتك في جو سينمائي ممتع.',
+    'speak.day':'كل أربعاء','speak.day.sub':'جلسات أسبوعية، جميع المستويات مرحب بهم','speak.time.sub':'ساعتان من المحادثة الانغماسية',
+    'speak.price.label':'رسوم الدخول','speak.price.sub':'بأسعار في متناول الجميع','speak.cta':'احجز مقعدك',
+    'stats.students':'طالب سعيد','stats.success':'نسبة النجاح','stats.hours':'ساعة تعلّم','stats.languages':'لغات مُدرَّسة',
+    'form.label':'ابدأ الآن','form.title':'سجّل','form.sub':'اتخذ الخطوة الأولى نحو الإتقان. سيتصل بك فريقنا خلال 24 ساعة.',
+    'form.fname':'الاسم الأول','form.lname':'اسم العائلة','form.phone':'رقم الهاتف','form.email':'البريد الإلكتروني (اختياري)',
+    'form.lang.placeholder':'اختر لغة','form.level.placeholder':'اختر مستواك','form.level.unknown':'لا أعرف مستواي',
+    'form.submit':'أرسل التسجيل','form.success':'تم استلام تسجيلك! سنتصل بك قريباً.',
+    'map.label':'موقعنا','map.title':'','map.address':'قصر اللغات، الشلف، الجزائر','map.cta':'فتح في الخرائط',
+    'cta.label':'لا تنتظر','cta.title':'ابدأ رحلتك','cta.sub':'انضم إلى مئات الطلاب الذين اكتشفوا سحر اللغات في القصر.','cta.btn':'ابدأ مغامرتك',
+    'footer.copy':'© 2025 قصر اللغات. جميع الحقوق محفوظة.','wa.tooltip':'تحدث معنا!'
+  },
+  fr: {
+    dir: 'ltr', flag: '🇫🇷', name: 'FR',
+    'nav.levels':'Niveaux','nav.languages':'Langues','nav.summer':'Camp d\'Été','nav.speak':'Club de Parole','nav.contact':'Contact',
+    'hero.badge':'Inscriptions ouvertes · Été 2025','hero.title1':'Votre Été','hero.title2':'Commence Ici',
+    'hero.subtitle':'Apprenez l\'anglais, le français, l\'espagnol et l\'allemand de façon fun et immersive.',
+    'hero.cta1':'S\'inscrire','hero.cta2':'Voir les Programmes','hero.scroll':'Défiler',
+    'levels.label':'Votre Niveau','levels.title':'Choisissez Votre','levels.sub':'Du grand débutant au niveau quasi-natif, nous avons le programme idéal pour vous.',
+    'levels.a1.badge':'Débutant','levels.a1.name':'Découverte','levels.a1.desc':'Commencez votre voyage linguistique avec des leçons faciles et amusantes.',
+    'levels.a2.badge':'Élémentaire','levels.a2.name':'Explorateur','levels.a2.desc':'Gagnez en confiance grâce aux conversations du quotidien.',
+    'levels.b1.badge':'Intermédiaire','levels.b1.name':'Aventurier','levels.b1.desc':'Abordez des sujets complexes et exprimez-vous avec style.',
+    'levels.b2.badge':'Avancé','levels.b2.name':'Pionnier','levels.b2.desc':'Échangez avec des locuteurs natifs sur des sujets professionnels.',
+    'levels.c1.badge':'Maîtrise','levels.c1.name':'Expert','levels.c1.desc':'Atteignez une fluidité quasi-native avec une expression nuancée.',
+    'langs.label':'Nos Langues','langs.title':'Explorez','langs.sub':'Plongez dans un monde de cultures diverses et de langues vibrantes.',
+    'langs.en.name':'Anglais','langs.fr.name':'Français','langs.es.name':'Espagnol','langs.de.name':'Allemand',
+    'summer.label':'Programmes d\'Été','summer.title':'Camp d\'Été','summer.sub':'Un été inoubliable d\'apprentissage, de créativité et d\'aventure.',
+    'camp.1.title':'Histoires & Cinéma','camp.1.desc':'Découvrez la langue à travers la magie du film et de l\'écriture créative.',
+    'camp.2.title':'Explorateurs du Monde','camp.2.desc':'Voyagez à travers le monde grâce à la langue et la culture.',
+    'camp.3.title':'Art Créatif','camp.3.desc':'Exprimez-vous à travers l\'art et le design en pratiquant votre langue cible.',
+    'camp.4.title':'Labo IA','camp.4.desc':'Apprenez l\'IA et la technologie en anglais grâce à des projets de codage pratiques.',
+    'camp.5.title':'Espion Britannique','camp.5.desc':'Résolvez des missions mystères entièrement en anglais.',
+    'camp.6.title':'MasterChef','camp.6.desc':'Cuisinez des plats de pays anglophones tout en apprenant le vocabulaire.',
+    'camp.7.title':'Île Aventure','camp.7.desc':'Activités extérieures et jeux d\'équipe où l\'anglais est la langue de l\'aventure.',
+    'camp.tag.ages':'Âges 8–16','camp.tag.teen':'Ados','camp.tag.family':'Famille',
+    'speak.label':'Chaque Mercredi','speak.title':'Speak Up','speak.sub':'Rejoignez notre club de conversation et libérez votre voix dans une atmosphère cinéma.',
+    'speak.day':'Chaque Mercredi','speak.day.sub':'Sessions hebdomadaires, tous niveaux bienvenus','speak.time.sub':'2 heures de conversation immersive',
+    'speak.price.label':'Droit d\'entrée','speak.price.sub':'Accessible à tous','speak.cta':'Réserver ma place',
+    'stats.students':'Étudiants heureux','stats.success':'Taux de réussite','stats.hours':'Heures d\'apprentissage','stats.languages':'Langues enseignées',
+    'form.label':'Commencer','form.title':'S\'inscrire','form.sub':'Faites le premier pas. Notre équipe vous contactera sous 24 heures.',
+    'form.fname':'Prénom','form.lname':'Nom de famille','form.phone':'Numéro de téléphone','form.email':'Email (Optionnel)',
+    'form.lang.placeholder':'Choisir une langue','form.level.placeholder':'Choisir votre niveau','form.level.unknown':'Je ne connais pas mon niveau',
+    'form.submit':'Envoyer l\'inscription','form.success':'Inscription reçue ! Nous vous contacterons bientôt.',
+    'map.label':'Nous Trouver','map.title':'Notre','map.address':'Palace of Languages, Chlef, Algérie','map.cta':'Ouvrir dans Maps',
+    'cta.label':'N\'attendez Pas','cta.title':'Commencez Votre','cta.sub':'Rejoignez des centaines d\'étudiants qui ont découvert la magie des langues.','cta.btn':'Commencer l\'Aventure',
+    'footer.copy':'© 2025 Palace of Languages. Tous droits réservés.','wa.tooltip':'Discutez avec nous!'
+  },
+  es: {
+    dir: 'ltr', flag: '🇪🇸', name: 'ES',
+    'nav.levels':'Niveles','nav.languages':'Idiomas','nav.summer':'Campamento','nav.speak':'Club de Conversación','nav.contact':'Contacto',
+    'hero.badge':'Inscripciones abiertas · Verano 2025','hero.title1':'Tu Verano','hero.title2':'Empieza Aquí',
+    'hero.subtitle':'Aprende inglés, francés, español y alemán de forma divertida e inmersiva.',
+    'hero.cta1':'Inscribirse','hero.cta2':'Ver Programas','hero.scroll':'Desplazar',
+    'levels.label':'Tu Nivel','levels.title':'Elige Tu','levels.sub':'Desde principiante total hasta fluidez casi nativa, tenemos el programa perfecto para ti.',
+    'levels.a1.badge':'Principiante','levels.a1.name':'Descubrimiento','levels.a1.desc':'Comienza tu viaje lingüístico desde cero con lecciones divertidas.',
+    'levels.a2.badge':'Elemental','levels.a2.name':'Explorador','levels.a2.desc':'Gana confianza con conversaciones cotidianas y vocabulario esencial.',
+    'levels.b1.badge':'Intermedio','levels.b1.name':'Aventurero','levels.b1.desc':'Navega temas complejos y expresa ideas con claridad.',
+    'levels.b2.badge':'Int. Superior','levels.b2.name':'Pionero','levels.b2.desc':'Interactúa con hablantes nativos en temas profesionales.',
+    'levels.c1.badge':'Avanzado','levels.c1.name':'Maestro','levels.c1.desc':'Alcanza una fluidez casi nativa con expresión matizada.',
+    'langs.label':'Nuestros Idiomas','langs.title':'Explora','langs.sub':'Sumérgete en un mundo de culturas diversas e idiomas vibrantes.',
+    'langs.en.name':'Inglés','langs.fr.name':'Francés','langs.es.name':'Español','langs.de.name':'Alemán',
+    'summer.label':'Programas de Verano','summer.title':'Campamento','summer.sub':'Un verano inolvidable de aprendizaje, creatividad y aventura.',
+    'camp.1.title':'Historias & Cine','camp.1.desc':'Descubre el idioma a través de la magia del cine y la escritura creativa.',
+    'camp.2.title':'Exploradores del Mundo','camp.2.desc':'Viaja por el mundo a través del idioma y la cultura.',
+    'camp.3.title':'Arte Creativo','camp.3.desc':'Exprésate a través del arte mientras practicas tu idioma objetivo.',
+    'camp.4.title':'Laboratorio IA','camp.4.desc':'Aprende sobre IA y tecnología en inglés con proyectos de programación.',
+    'camp.5.title':'Espía Británico','camp.5.desc':'Resuelve misiones misteriosas y escape rooms en inglés.',
+    'camp.6.title':'MasterChef','camp.6.desc':'Cocina platos de países angloparlantes aprendiendo vocabulario.',
+    'camp.7.title':'Isla Aventura','camp.7.desc':'Actividades al aire libre y juegos de equipo donde el inglés es el idioma de la aventura.',
+    'camp.tag.ages':'Edades 8–16','camp.tag.teen':'Adolescentes','camp.tag.family':'Familia',
+    'speak.label':'Cada Miércoles','speak.title':'Speak Up','speak.sub':'Únete a nuestro vibrante club de conversación y libera tu voz.',
+    'speak.day':'Cada Miércoles','speak.day.sub':'Sesiones semanales, todos los niveles bienvenidos','speak.time.sub':'2 horas de conversación inmersiva',
+    'speak.price.label':'Cuota de entrada','speak.price.sub':'Asequible para todos','speak.cta':'Reservar mi plaza',
+    'stats.students':'Alumnos felices','stats.success':'Tasa de éxito','stats.hours':'Horas de aprendizaje','stats.languages':'Idiomas enseñados',
+    'form.label':'Empieza Ya','form.title':'Inscríbete','form.sub':'Da el primer paso. Nuestro equipo te contactará en 24 horas.',
+    'form.fname':'Nombre','form.lname':'Apellido','form.phone':'Número de teléfono','form.email':'Email (Opcional)',
+    'form.lang.placeholder':'Elige un idioma','form.level.placeholder':'Elige tu nivel','form.level.unknown':'No sé mi nivel',
+    'form.submit':'Enviar inscripción','form.success':'¡Inscripción recibida! Te contactaremos pronto.',
+    'map.label':'Encuéntranos','map.title':'Nuestra','map.address':'Palace of Languages, Chlef, Argelia','map.cta':'Abrir en Maps',
+    'cta.label':'No Esperes','cta.title':'Comienza Tu','cta.sub':'Únete a cientos de estudiantes que descubrieron la magia de los idiomas.','cta.btn':'Comenzar la Aventura',
+    'footer.copy':'© 2025 Palace of Languages. Todos los derechos reservados.','wa.tooltip':'¡Chatea con nosotros!'
+  },
+  de: {
+    dir: 'ltr', flag: '🇩🇪', name: 'DE',
+    'nav.levels':'Niveaus','nav.languages':'Sprachen','nav.summer':'Sommercamp','nav.speak':'Sprechclub','nav.contact':'Kontakt',
+    'hero.badge':'Jetzt anmelden · Sommer 2025','hero.title1':'Dein Sommer','hero.title2':'Beginnt Hier',
+    'hero.subtitle':'Lerne Englisch, Französisch, Spanisch und Deutsch auf eine unterhaltsame und immersive Weise.',
+    'hero.cta1':'Jetzt Anmelden','hero.cta2':'Programme Entdecken','hero.scroll':'Scrollen',
+    'levels.label':'Dein Niveau','levels.title':'Wähle Dein','levels.sub':'Vom absoluten Anfänger bis zur muttersprachlichen Kompetenz – wir haben das perfekte Programm.',
+    'levels.a1.badge':'Anfänger','levels.a1.name':'Entdeckung','levels.a1.desc':'Beginne deine Sprachreise mit Spaß und einfachen Lektionen.',
+    'levels.a2.badge':'Grundstufe','levels.a2.name':'Entdecker','levels.a2.desc':'Baue Selbstvertrauen durch Alltagsgespräche und wesentlichen Wortschatz.',
+    'levels.b1.badge':'Mittelstufe','levels.b1.name':'Abenteurer','levels.b1.desc':'Navigiere komplexe Themen und drücke Ideen klar aus.',
+    'levels.b2.badge':'Fortgeschritten','levels.b2.name':'Pionier','levels.b2.desc':'Tausche dich mit Muttersprachlern zu professionellen Themen aus.',
+    'levels.c1.badge':'Sehr fortgeschritten','levels.c1.name':'Meister','levels.c1.desc':'Erreiche nahezu muttersprachliche Flüssigkeit mit nuanciertem Ausdruck.',
+    'langs.label':'Unsere Sprachen','langs.title':'Entdecke','langs.sub':'Tauche in eine Welt vielfältiger Kulturen und lebendiger Sprachen ein.',
+    'langs.en.name':'Englisch','langs.fr.name':'Französisch','langs.es.name':'Spanisch','langs.de.name':'Deutsch',
+    'summer.label':'Sommerprogramme','summer.title':'Sommercamp','summer.sub':'Ein unvergesslicher Sommer voller Lernen, Kreativität und Abenteuer.',
+    'camp.1.title':'Geschichten & Kino','camp.1.desc':'Entdecke Sprache durch die Magie des Films und kreativen Schreibens.',
+    'camp.2.title':'Weltentdecker','camp.2.desc':'Reise durch die Welt via Sprache, Kultur und Geographie.',
+    'camp.3.title':'Kreative Kunst','camp.3.desc':'Drücke dich durch Kunst und Design aus, während du deine Zielsprache übst.',
+    'camp.4.title':'KI-Techniklabor','camp.4.desc':'Lerne über KI und Technologie auf Englisch durch praktische Programmierprojekte.',
+    'camp.5.title':'Britischer Spion','camp.5.desc':'Löse Geheiimmissionen und Escape Rooms auf Englisch.',
+    'camp.6.title':'MasterChef','camp.6.desc':'Koche Gerichte aus englischsprachigen Ländern und lerne dabei Vokabular.',
+    'camp.7.title':'Abenteuerinsel','camp.7.desc':'Outdoor-Aktivitäten und Teamspiele, bei denen Englisch die Sprache des Abenteuers ist.',
+    'camp.tag.ages':'Alter 8–16','camp.tag.teen':'Teens','camp.tag.family':'Familie',
+    'speak.label':'Jeden Mittwoch','speak.title':'Speak Up','speak.sub':'Tritt unserem lebhaften Konversationsclub bei und entfalte deine Stimme.',
+    'speak.day':'Jeden Mittwoch','speak.day.sub':'Wöchentliche Sitzungen, alle Niveaus willkommen','speak.time.sub':'2 Stunden immersives Gespräch',
+    'speak.price.label':'Eintrittsgebühr','speak.price.sub':'Erschwinglich für jeden','speak.cta':'Platz reservieren',
+    'stats.students':'Glückliche Schüler','stats.success':'Erfolgsquote','stats.hours':'Lernstunden','stats.languages':'Gelehrte Sprachen',
+    'form.label':'Loslegen','form.title':'Anmelden','form.sub':'Mach den ersten Schritt. Unser Team kontaktiert dich innerhalb von 24 Stunden.',
+    'form.fname':'Vorname','form.lname':'Nachname','form.phone':'Telefonnummer','form.email':'E-Mail (Optional)',
+    'form.lang.placeholder':'Sprache wählen','form.level.placeholder':'Niveau wählen','form.level.unknown':'Ich kenne mein Niveau nicht',
+    'form.submit':'Anmeldung senden','form.success':'Anmeldung erhalten! Wir melden uns bald.',
+    'map.label':'Uns finden','map.title':'Unser','map.address':'Palace of Languages, Chlef, Algerien','map.cta':'In Maps öffnen',
+    'cta.label':'Nicht warten','cta.title':'Starte Deine','cta.sub':'Schließe dich Hunderten von Schülern an, die die Magie der Sprachen entdeckt haben.','cta.btn':'Abenteuer beginnen',
+    'footer.copy':'© 2025 Palace of Languages. Alle Rechte vorbehalten.','wa.tooltip':'Chatte mit uns!'
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  const t = i18n[lang];
+  if (!t) return;
+  currentLang = lang;
+  document.documentElement.setAttribute('data-dir', t.dir);
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('currentFlag').textContent = t.flag;
+  document.getElementById('currentLangName').textContent = t.name;
+  // Update all i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+  // RTL nav menu
+  document.getElementById('langDropdown').classList.remove('open');
+  document.getElementById('langMenu').querySelectorAll('.lang-option').forEach(opt => {
+    opt.classList.remove('active');
+    if (opt.textContent.includes(t.flag)) opt.classList.add('active');
+  });
+  // Fade animation
+  document.body.classList.add('lang-fade');
+  setTimeout(() => document.body.classList.remove('lang-fade'), 500);
+}
+
+function toggleLangMenu() {
+  document.getElementById('langDropdown').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#langDropdown')) {
+    document.getElementById('langDropdown').classList.remove('open');
+  }
+});
+
+// ===== THEME =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelector('.theme-toggle').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ===== MOBILE NAV =====
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .level-card, .lang-card, .camp-card, .speak-detail-card').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2400);
+});
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ===== HERO CANVAS PARTICLE SYSTEM =====
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = { x: -999, y: -999 };
+  const LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z','A1','A2','B1','B2','C1','C2','α','β','γ','δ','Ω','✦','★','◆'];
+  const COLORS = ['rgba(192,132,252,','rgba(96,165,250,','rgba(168,85,247,','rgba(139,47,201,','rgba(244,200,66,'];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x = Math.random() * W;
+      this.y = init ? Math.random() * H : H + 30;
+      this.z = Math.random() * 0.8 + 0.1;
+      this.baseSize = (Math.random() * 14 + 8) * this.z;
+      this.size = this.baseSize;
+      this.letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+      this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      this.alpha = Math.random() * 0.4 + 0.1;
+      this.speed = (Math.random() * 0.3 + 0.1) * this.z;
+      this.drift = (Math.random() - 0.5) * 0.3;
+      this.rotation = Math.random() * Math.PI * 2;
+      this.rotSpeed = (Math.random() - 0.5) * 0.01;
+    }
+    update() {
+      this.y -= this.speed;
+      this.x += this.drift;
+      this.rotation += this.rotSpeed;
+      // Mouse repulsion
+      const dx = this.x - mouse.x, dy = this.y - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        const force = (120 - dist) / 120;
+        this.x += (dx / dist) * force * 3;
+        this.y += (dy / dist) * force * 3;
+        this.size = this.baseSize * (1 + force * 1.5);
+        this.alpha = Math.min(0.9, this.alpha + force * 0.3);
+      } else {
+        this.size += (this.baseSize - this.size) * 0.1;
+        this.alpha += (((Math.random() * 0.4 + 0.1) * this.z) - this.alpha) * 0.05;
+      }
+      if (this.y < -40 || this.x < -40 || this.x > W + 40) this.reset(false);
+    }
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation);
+      ctx.globalAlpha = this.alpha;
+      ctx.font = `300 ${this.size}px Cormorant Garamond, serif`;
+      ctx.fillStyle = this.color + this.alpha + ')';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(this.letter, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({ length: 60 }, () => new Particle());
+    window.addEventListener('resize', resize);
+    canvas.addEventListener('mousemove', e => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    });
+    canvas.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    // Gradient overlay
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, 'rgba(106,13,173,0.03)');
+    grad.addColorStop(1, 'rgba(30,58,138,0.03)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  init(); loop();
+})();
+
+// ===== PARALLAX =====
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent) heroContent.style.transform = `translateY(${sy * 0.3}px)`;
+});
+
+// ===== SPOTLIGHT (SPEAK SECTION) =====
+document.querySelector('.speak-section').addEventListener('mousemove', e => {
+  const s = document.getElementById('spotlight');
+  const r = e.currentTarget.getBoundingClientRect();
+  s.style.left = (e.clientX - r.left - 200) + 'px';
+  s.style.top = (e.clientY - r.top - 200) + 'px';
+});
+
+// ===== INTERSECTION OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Counter animation
+      const num = e.target.querySelector('.stat-number');
+      if (num && !num.classList.contains('counted')) {
+        num.classList.add('counted');
+        animateCounter(num);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.stat-item').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el) {
+  const target = parseInt(el.getAttribute('data-target'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  const duration = 2000;
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target).toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ===== RIPPLE EFFECT =====
+function addRipple(e, card) {
+  const container = card.querySelector('.ripple-container');
+  const r = container.getBoundingClientRect();
+  const ripple = document.createElement('div');
+  ripple.classList.add('ripple');
+  ripple.style.left = (e.clientX - r.left - 5) + 'px';
+  ripple.style.top = (e.clientY - r.top - 5) + 'px';
+  container.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}
+
+// ===== CAMP HORIZONTAL SCROLL =====
+const campTrack = document.getElementById('campTrack');
+let campOffset = 0;
+const CARD_W = 316; // card width + gap
+
+function scrollCamp(dir) {
+  const maxOffset = -(campTrack.children.length - 1) * CARD_W;
+  campOffset = Math.max(maxOffset, Math.min(0, campOffset + dir * -CARD_W));
+  campTrack.style.transform = `translateX(${campOffset}px)`;
+  campTrack.style.transition = 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+}
+
+// Drag to scroll
+let isDragging = false, startX = 0, startOff = 0;
+campTrack.addEventListener('mousedown', e => {
+  isDragging = true; startX = e.clientX; startOff = campOffset;
+  campTrack.classList.add('dragging');
+  campTrack.style.transition = 'none';
+});
+document.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  const dx = e.clientX - startX;
+  const maxOffset = -(campTrack.children.length - 1) * CARD_W;
+  campOffset = Math.max(maxOffset, Math.min(0, startOff + dx));
+  campTrack.style.transform = `translateX(${campOffset}px)`;
+});
+document.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  campTrack.classList.remove('dragging');
+  campTrack.style.transition = 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+  // Snap
+  const snap = Math.round(-campOffset / CARD_W) * -CARD_W;
+  campOffset = Math.max(-(campTrack.children.length - 1) * CARD_W, Math.min(0, snap));
+  campTrack.style.transform = `translateX(${campOffset}px)`;
+});
+// Touch support
+campTrack.addEventListener('touchstart', e => { startX = e.touches[0].clientX; startOff = campOffset; campTrack.style.transition = 'none'; }, {passive:true});
+campTrack.addEventListener('touchmove', e => {
+  const dx = e.touches[0].clientX - startX;
+  const maxOffset = -(campTrack.children.length - 1) * CARD_W;
+  campOffset = Math.max(maxOffset, Math.min(0, startOff + dx));
+  campTrack.style.transform = `translateX(${campOffset}px)`;
+}, {passive:true});
+campTrack.addEventListener('touchend', () => {
+  campTrack.style.transition = 'transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94)';
+  const snap = Math.round(-campOffset / CARD_W) * -CARD_W;
+  campOffset = Math.max(-(campTrack.children.length - 1) * CARD_W, Math.min(0, snap));
+  campTrack.style.transform = `translateX(${campOffset}px)`;
+});
+
+// ===== FORM SUBMISSION (Google Sheets) =====
+// Replace with your Google Apps Script deployment URL:
+const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+
+async function submitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  const form = document.getElementById('contactForm');
+  const data = new FormData(form);
+  const payload = {};
+  data.forEach((v, k) => payload[k] = v);
+  payload.language_site = currentLang;
+  payload.timestamp = new Date().toISOString();
+
+  try {
+    if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } else {
+      await new Promise(r => setTimeout(r, 1500)); // Demo delay
+    }
+    btn.classList.remove('loading');
+    form.style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  } catch(err) {
+    btn.classList.remove('loading');
+    btn.querySelector('.btn-text').textContent = 'Error. Try again.';
+    setTimeout(() => {
+      btn.querySelector('.btn-text').textContent = i18n[currentLang]['form.submit'] || 'Send Registration';
+    }, 3000);
+  }
+}
+
+// ===== SMOOTH REVEAL ON SCROLL STAGGER =====
+// Additional stagger for level and lang cards
+document.querySelectorAll('.level-card, .lang-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.08) + 's';
+});
+
+// ===== MICRO INTERACTIONS =====
+// Add hover sparkle to buttons
+document.querySelectorAll('.btn-primary, .btn-cta-big').forEach(btn => {
+  btn.addEventListener('mouseenter', function() {
+    this.style.letterSpacing = '0.08em';
+  });
+  btn.addEventListener('mouseleave', function() {
+    this.style.letterSpacing = '';
+  });
+});
+</script>
+</body>
+</html>
